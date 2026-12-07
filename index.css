@@ -3,6 +3,8 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light dark;
+
   /* Colors - Light Theme */
   --bg-light: #f8fafc;
   --bg-section-light: #ffffff;
@@ -11,7 +13,14 @@
   --card-bg-light: rgba(255, 255, 255, 0.7);
   --card-border-light: rgba(0, 0, 0, 0.06);
   --accent-primary-light: #4f46e5;   /* Indigo */
-  --accent-secondary-light: #0d9488; /* Teal */
+  --accent-secondary-light: #0f766e; /* Deep Teal (>= 5.19:1 AA contrast) */
+  --btn-primary-start-light: #4f46e5;
+  --btn-primary-end-light: #0f766e;
+  --btn-primary-color-light: #ffffff;
+  --error-color-light: #c5221f;
+  --error-bg-light: #fdf0ef;
+  --success-color-light: #137333;
+  --resume-viewer-bg-light: #f1f5f9;
   --shadow-color-light: rgba(15, 23, 42, 0.06);
   --timeline-line-light: #e2e8f0;
   --nav-bg-light: rgba(248, 250, 252, 0.75);
@@ -21,10 +30,17 @@
   --bg-section-dark: #111827;
   --text-primary-dark: #f8fafc;
   --text-secondary-dark: #94a3b8;
-  --card-bg-dark: rgba(255, 255, 255, 0.02);
-  --card-border-dark: rgba(255, 255, 255, 0.05);
-  --accent-primary-dark: #00e5ff;   /* Neon Cyan */
-  --accent-secondary-dark: #6366f1; /* Indigo */
+  --card-bg-dark: rgba(255, 255, 255, 0.03);
+  --card-border-dark: rgba(255, 255, 255, 0.08);
+  --accent-primary-dark: #00e5ff;    /* Cyan */
+  --accent-secondary-dark: #818cf8;  /* Soft Indigo (>= 5.95:1 AA on dark surfaces) */
+  --btn-primary-start-dark: #4f46e5;
+  --btn-primary-end-dark: #4338ca;
+  --btn-primary-color-dark: #ffffff;
+  --error-color-dark: #f87171;
+  --error-bg-dark: rgba(248, 113, 113, 0.1);
+  --success-color-dark: #4ade80;
+  --resume-viewer-bg-dark: #1e293b;
   --shadow-color-dark: rgba(0, 0, 0, 0.4);
   --timeline-line-dark: #1f2937;
   --nav-bg-dark: rgba(11, 15, 25, 0.75);
@@ -38,11 +54,21 @@
   --card-border: var(--card-border-light);
   --accent-primary: var(--accent-primary-light);
   --accent-secondary: var(--accent-secondary-light);
+  --btn-primary-start: var(--btn-primary-start-light);
+  --btn-primary-end: var(--btn-primary-end-light);
+  --btn-primary-bg: linear-gradient(135deg, var(--btn-primary-start), var(--btn-primary-end));
+  --btn-primary-color: var(--btn-primary-color-light);
+  --error-color: var(--error-color-light);
+  --error-bg: var(--error-bg-light);
+  --success-color: var(--success-color-light);
+  --resume-viewer-bg: var(--resume-viewer-bg-light);
   --shadow-color: var(--shadow-color-light);
   --timeline-line: var(--timeline-line-light);
   --nav-bg: var(--nav-bg-light);
+}
 
-  @media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
+  :root {
     --bg: var(--bg-dark);
     --bg-section: var(--bg-section-dark);
     --text-primary: var(--text-primary-dark);
@@ -51,13 +77,22 @@
     --card-border: var(--card-border-dark);
     --accent-primary: var(--accent-primary-dark);
     --accent-secondary: var(--accent-secondary-dark);
+    --btn-primary-start: var(--btn-primary-start-dark);
+    --btn-primary-end: var(--btn-primary-end-dark);
+    --btn-primary-color: var(--btn-primary-color-dark);
+    --error-color: var(--error-color-dark);
+    --error-bg: var(--error-bg-dark);
+    --success-color: var(--success-color-dark);
+    --resume-viewer-bg: var(--resume-viewer-bg-dark);
     --shadow-color: var(--shadow-color-dark);
     --timeline-line: var(--timeline-line-dark);
     --nav-bg: var(--nav-bg-dark);
   }
+}
 
-  /* Support light-dark() natively */
-  @supports (color: light-dark(white, black)) {
+/* Support light-dark() natively */
+@supports (color: light-dark(white, black)) {
+  :root {
     --bg: light-dark(var(--bg-light), var(--bg-dark));
     --bg-section: light-dark(var(--bg-section-light), var(--bg-section-dark));
     --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
@@ -66,12 +101,17 @@
     --card-border: light-dark(var(--card-border-light), var(--card-border-dark));
     --accent-primary: light-dark(var(--accent-primary-light), var(--accent-primary-dark));
     --accent-secondary: light-dark(var(--accent-secondary-light), var(--accent-secondary-dark));
+    --btn-primary-start: light-dark(var(--btn-primary-start-light), var(--btn-primary-start-dark));
+    --btn-primary-end: light-dark(var(--btn-primary-end-light), var(--btn-primary-end-dark));
+    --btn-primary-color: light-dark(var(--btn-primary-color-light), var(--btn-primary-color-dark));
+    --error-color: light-dark(var(--error-color-light), var(--error-color-dark));
+    --error-bg: light-dark(var(--error-bg-light), var(--error-bg-dark));
+    --success-color: light-dark(var(--success-color-light), var(--success-color-dark));
+    --resume-viewer-bg: light-dark(var(--resume-viewer-bg-light), var(--resume-viewer-bg-dark));
     --shadow-color: light-dark(var(--shadow-color-light), var(--shadow-color-dark));
     --timeline-line: light-dark(var(--timeline-line-light), var(--timeline-line-dark));
     --nav-bg: light-dark(var(--nav-bg-light), var(--nav-bg-dark));
   }
-
-  color-scheme: light dark;
 }
 
 /* Manual Theme Overrides */
@@ -85,6 +125,13 @@ html.light-theme {
   --card-border: var(--card-border-light);
   --accent-primary: var(--accent-primary-light);
   --accent-secondary: var(--accent-secondary-light);
+  --btn-primary-start: var(--btn-primary-start-light);
+  --btn-primary-end: var(--btn-primary-end-light);
+  --btn-primary-color: var(--btn-primary-color-light);
+  --error-color: var(--error-color-light);
+  --error-bg: var(--error-bg-light);
+  --success-color: var(--success-color-light);
+  --resume-viewer-bg: var(--resume-viewer-bg-light);
   --shadow-color: var(--shadow-color-light);
   --timeline-line: var(--timeline-line-light);
   --nav-bg: var(--nav-bg-light);
@@ -100,6 +147,13 @@ html.dark-theme {
   --card-border: var(--card-border-dark);
   --accent-primary: var(--accent-primary-dark);
   --accent-secondary: var(--accent-secondary-dark);
+  --btn-primary-start: var(--btn-primary-start-dark);
+  --btn-primary-end: var(--btn-primary-end-dark);
+  --btn-primary-color: var(--btn-primary-color-dark);
+  --error-color: var(--error-color-dark);
+  --error-bg: var(--error-bg-dark);
+  --success-color: var(--success-color-dark);
+  --resume-viewer-bg: var(--resume-viewer-bg-dark);
   --shadow-color: var(--shadow-color-dark);
   --timeline-line: var(--timeline-line-dark);
   --nav-bg: var(--nav-bg-dark);
@@ -117,6 +171,7 @@ html.dark-theme {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
   font-size: 16px;
 }
 
@@ -125,8 +180,38 @@ body {
   color: var(--text-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.3s, color 0.3s;
+}
+
+/* Skip Link & Keyboard Focus Indicators */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 1100;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-color);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 25px -5px var(--shadow-color);
+  transition: top 0.2s ease-out;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 16px;
+  color: var(--btn-primary-color);
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+:is(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -165,13 +250,15 @@ img {
   transform: scaleX(0);
 }
 
-@supports (animation-timeline: scroll()) {
-  #scroll-progress {
-    animation: grow-progress linear both;
-    animation-timeline: scroll();
-  }
-  @keyframes grow-progress {
-    to { transform: scaleX(1); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    #scroll-progress {
+      animation: grow-progress linear both;
+      animation-timeline: scroll();
+    }
+    @keyframes grow-progress {
+      to { transform: scaleX(1); }
+    }
   }
 }
 
@@ -206,15 +293,15 @@ img {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-  color: #ffffff;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-color);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 20px -5px var(--shadow-color);
   filter: brightness(1.1);
-  color: #ffffff;
+  color: var(--btn-primary-color);
 }
 
 .btn-outline {
@@ -255,13 +342,6 @@ img {
   border-bottom: 1px solid var(--card-border);
   z-index: 900;
   transition: background-color 0.3s, border-color 0.3s;
-}
-
-/* Trick to resolve dynamic opacity based on theme in vanilla CSS without sass */
-@supports (color: light-dark(white, black)) {
-  .navbar-wrapper {
-    background-color: light-dark(rgba(248, 250, 252, 0.75), rgba(11, 15, 25, 0.75));
-  }
 }
 
 .nav-container {
@@ -460,11 +540,11 @@ section {
    ========================================================================== */
 
 .hero-section {
-  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   padding-top: 120px; /* Offset for sticky header */
-  overflow: hidden;
+  overflow: clip;
 }
 
 .hero-bg-accent {
@@ -509,7 +589,7 @@ section {
 .hero-subtitle {
   font-size: clamp(1.25rem, 3vw, 1.75rem);
   color: var(--text-secondary);
-  font-weight: 350;
+  font-weight: 400;
   margin-bottom: 40px;
 }
 
@@ -545,7 +625,7 @@ section {
 
 .traits-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 30px;
 }
 
@@ -588,7 +668,7 @@ section {
 
 .experience-section {
   background-color: var(--bg);
-  overflow: hidden;
+  overflow: clip;
 }
 
 .experience-bg-accent {
@@ -624,21 +704,30 @@ section {
 
 .timeline-progress-fill {
   width: 100%;
-  height: 0%; /* Dynamic expansion */
+  height: 100%;
   background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary));
   border-radius: 2px;
+  transform-origin: top;
+  transform: scaleY(0);
 }
 
 /* Scroll timeline progress fill link */
-@supports (animation-timeline: scroll()) {
-  .timeline-progress-fill {
-    animation: extend-timeline linear both;
-    animation-timeline: view();
-    animation-range: entry 10% exit 90%;
-  }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timeline-container {
+      view-timeline: --timeline-progress block;
+    }
 
-  @keyframes extend-timeline {
-    to { height: 100%; }
+    .timeline-progress-fill {
+      animation: extend-timeline linear both;
+      animation-timeline: --timeline-progress;
+      animation-range: entry 10% exit 90%;
+    }
+
+    @keyframes extend-timeline {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
   }
 }
 
@@ -797,7 +886,7 @@ section {
   }
 
   .timeline-marker {
-    left: 10px !important;
+    left: -10px !important;
     right: auto !important;
   }
 
@@ -814,21 +903,23 @@ section {
 }
 
 /* Scroll-driven animations viewport fade in */
-@supports (animation-timeline: view()) {
-  .timeline-item {
-    animation: fade-in-timeline linear both;
-    animation-timeline: view();
-    animation-range: entry 10% cover 30%;
-  }
-
-  @keyframes fade-in-timeline {
-    from {
-      opacity: 0;
-      transform: translateY(30px) scale(0.95);
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .timeline-item {
+      animation: fade-in-timeline linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
     }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+
+    @keyframes fade-in-timeline {
+      from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
   }
 }
@@ -844,24 +935,26 @@ section {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: 1fr;
   gap: 30px;
 }
 
-.project-card-wrapper {
-  perspective: 1000px;
+@media (min-width: 960px) {
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
-.project-card-btn {
-  width: 100%;
-  text-align: left;
+.project-card {
+  position: relative;
   background-color: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 16px;
   padding: 35px 30px;
-  cursor: pointer;
   box-shadow: 0 10px 25px -10px var(--shadow-color);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -869,10 +962,16 @@ section {
   -webkit-backdrop-filter: blur(8px);
 }
 
-.project-card-btn:hover {
+.project-card:hover,
+.project-card:has(.project-card-trigger:focus-visible) {
   transform: translateY(-5px);
   border-color: var(--accent-primary);
   box-shadow: 0 20px 40px -15px var(--shadow-color);
+}
+
+.project-card:has(.project-card-trigger:focus-visible) {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
 }
 
 .project-card-header {
@@ -890,12 +989,13 @@ section {
   margin-bottom: 6px;
 }
 
-.project-card-btn h3 {
+.project-card h3 {
   font-size: 1.4rem;
   transition: color 0.2s;
 }
 
-.project-card-btn:hover h3 {
+.project-card:hover h3,
+.project-card:has(.project-card-trigger:focus-visible) h3 {
   color: var(--accent-primary);
 }
 
@@ -906,103 +1006,38 @@ section {
   flex-grow: 1;
 }
 
-.project-learn-more {
+.project-card-trigger {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
   font-family: 'Outfit', sans-serif;
   color: var(--accent-primary);
   font-weight: 600;
   font-size: 0.95rem;
-  margin-top: auto;
-  transition: transform 0.2s;
-}
-
-.project-card-btn:hover .project-learn-more {
-  transform: translateX(4px);
-}
-
-/* ==========================================================================
-   Courses Section
-   ========================================================================== */
-
-.courses-section {
-  background-color: var(--bg);
-}
-
-.courses-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 30px;
-}
-
-.course-card {
-  background-color: var(--bg-section);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  padding: 40px 30px;
-  box-shadow: 0 10px 25px -10px var(--shadow-color);
-  display: flex;
-  flex-direction: column;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.course-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 30px -10px var(--shadow-color);
-}
-
-.course-header {
-  margin-bottom: 20px;
-}
-
-.course-header h3 {
-  font-size: 2rem;
-  color: var(--accent-primary);
-  margin-bottom: 4px;
-}
-
-.course-name {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  display: block;
-}
-
-.course-topics {
-  list-style: none;
-  margin-bottom: 30px;
-  flex-grow: 1;
-}
-
-.course-topics li {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--card-border);
-  display: flex;
-  align-items: center;
-}
-
-.course-topics li::before {
-  content: "•";
-  color: var(--accent-secondary);
-  font-weight: bold;
-  display: inline-block;
-  width: 1em;
-  margin-left: 2px;
-}
-
-.course-link-btn {
   margin-top: auto;
   align-self: flex-start;
-  font-family: 'Outfit', sans-serif;
-  font-weight: 600;
-  color: var(--accent-primary);
-  border-bottom: 2px solid transparent;
-  transition: border-color 0.2s, color 0.2s;
-  padding: 4px 0;
+  transition: color 0.2s;
 }
 
-.course-link-btn:hover {
-  border-color: var(--accent-primary);
+.project-card-trigger::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+
+@supports selector(:has(*)) {
+  .project-card-trigger:focus-visible {
+    outline: 2px solid transparent;
+  }
+}
+
+.project-card:hover .project-card-trigger,
+.project-card-trigger:focus-visible {
+  color: var(--accent-secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* ==========================================================================
@@ -1044,7 +1079,7 @@ section {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
   gap: 60px;
 }
 
@@ -1185,8 +1220,14 @@ section {
 
 .form-field input:focus,
 .form-field textarea:focus {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: var(--accent-primary);
+}
+
+.form-field input:focus-visible,
+.form-field textarea:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
 }
 
 /* CSS Discrete validation error triggers on interaction (:user-invalid) */
@@ -1194,13 +1235,13 @@ section {
 .form-field textarea:user-invalid,
 .form-field input.user-invalid-fallback,
 .form-field textarea.user-invalid-fallback {
-  border-color: #d93025;
-  background-color: light-dark(#fdf0ef, rgba(217, 48, 37, 0.08));
+  border-color: var(--error-color);
+  background-color: var(--error-bg);
 }
 
 .form-field .error-msg {
   display: none;
-  color: #d93025;
+  color: var(--error-color);
   font-size: 0.85rem;
   margin-top: 8px;
   font-weight: 500;
@@ -1212,12 +1253,18 @@ section {
 
 /* Custom indicator on success */
 .form-field :is(input:user-valid, textarea:user-valid, .user-valid-fallback) {
-  border-color: #188038;
+  border-color: var(--success-color);
 }
 
 .btn-submit {
   width: 100%;
   padding: 14px;
+}
+
+.btn-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .form-feedback {
@@ -1229,11 +1276,11 @@ section {
 }
 
 .form-feedback.success {
-  color: #188038;
+  color: var(--success-color);
 }
 
 .form-feedback.error {
-  color: #d93025;
+  color: var(--error-color);
 }
 
 /* ==========================================================================
@@ -1417,7 +1464,7 @@ section {
 }
 
 /* ==========================================================================
-   Responsive & Accessbility Overrides
+   Responsive & Accessibility Overrides
    ========================================================================== */
 
 /* Tablet & Mobile navigation adjustments */
@@ -1435,13 +1482,24 @@ section {
     border-bottom: 1px solid var(--card-border);
     padding: 30px 24px;
     transform: translateY(-120%);
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.35s ease,
+      visibility 0s linear 0.35s;
     z-index: 850;
     box-shadow: 0 15px 30px -10px var(--shadow-color);
   }
 
   .main-navigation.active {
     transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    transition:
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.35s ease,
+      visibility 0s;
   }
 
   .nav-links {
@@ -1473,24 +1531,47 @@ section {
 
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
     animation-delay: 0s !important;
-    animation-duration: 0s !important;
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0s !important;
-    scroll-behavior: auto !important;
-    transform: none !important;
+    transition-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .timeline-item,
+  .timeline-progress-fill {
+    animation: none !important;
+  }
+
+  .timeline-progress-fill {
+    transform: scaleY(1);
   }
 
   /* Fade transition fallback instead of movement */
   .project-dialog {
-    transform: none !important;
-    transition: opacity 0.1s !important;
+    transform: none;
+    transition:
+      display 0.1s,
+      overlay 0.1s,
+      opacity 0.1s !important;
+    transition-behavior: allow-discrete;
   }
-  
+
+  .project-dialog[open] {
+    transform: none;
+  }
+
   @starting-style {
     .project-dialog[open] {
       opacity: 0;
+      transform: none;
     }
   }
 
@@ -1527,7 +1608,7 @@ section {
 .resume-iframe-wrapper {
   flex: 1;
   overflow: hidden;
-  background: #f0f0f0;
+  background: var(--resume-viewer-bg);
 }
 
 .resume-iframe-wrapper iframe {
