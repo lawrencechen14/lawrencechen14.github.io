@@ -3,38 +3,44 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
   <meta name="description"
     content="Lawrence Chen - Software Engineer at Google building Google Analytics, with a background in cloud, virtualization, and full-stack development. UC Berkeley EECS & Data Science alumnus.">
-  <meta name="keywords"
-    content="Lawrence Chen, Portfolio, Software Engineer, Google, VMware, UC Berkeley, EECS, Data Science, Cloud">
   <meta name="author" content="Lawrence Chen">
   <title>Lawrence Chen - Software Engineer | Google</title>
+
+  <!-- Prevent theme FOUC when user has explicitly saved a preference -->
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+      } else if (savedTheme === 'light') {
+        document.documentElement.classList.add('light-theme');
+      }
+    } catch (e) {}
+  </script>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Outfit:wght@400..700&display=swap"
     rel="stylesheet">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="index.css">
 
   <!-- Favicon -->
-  <link rel="shortcut icon" type="image/svg+xml" href="img/logo.svg" />
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-114525051-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'UA-114525051-1');
-  </script>
+  <!-- Analytics: add GA4 (G-XXXXXXXXXX) tag here when ready -->
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <!-- Scroll Progress Indicator -->
   <div id="scroll-progress" aria-hidden="true"></div>
 
@@ -60,10 +66,11 @@
         </ul>
       </nav>
       <div class="nav-actions">
-        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light and dark mode">
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light and dark mode"
+          aria-pressed="false">
           <!-- Sun Icon -->
           <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -76,11 +83,13 @@
           </svg>
           <!-- Moon Icon -->
           <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+            focusable="false">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
-        <button class="mobile-menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle menu">
+        <button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-controls="main-nav"
+          aria-label="Toggle menu">
           <span></span>
           <span></span>
           <span></span>
@@ -90,13 +99,13 @@
   </header>
 
   <!-- Main Content -->
-  <main>
+  <main id="main-content">
     <!-- Hero Section -->
     <section id="home" class="hero-section">
       <div class="hero-bg-accent" aria-hidden="true"></div>
       <div class="container hero-container">
         <div class="hero-content">
-          <span class="hero-greeting">Hi, welcome to</span>
+          <span class="hero-greeting">Hi, I'm</span>
           <h1 class="hero-title">Lawrence Chen</h1>
           <p class="hero-subtitle">Software Engineer @ Google &middot; UC Berkeley Alum</p>
           <div class="hero-cta-group">
@@ -174,7 +183,7 @@
           <div class="timeline-item">
             <div class="timeline-marker" aria-hidden="true"></div>
             <div class="timeline-logo">
-              <img src="img/googlelogo.svg" alt="Google Logo"
+              <img src="img/googlelogo.svg" alt="Google Logo" width="52" height="52" loading="lazy" decoding="async"
                 onerror="this.style.display='none';this.parentElement.querySelector('.timeline-logo-fallback').style.display='flex'">
               <div class="timeline-logo-fallback"
                 style="display:none;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#4285F4,#34A853);color:#fff;font-weight:700;font-size:1.1rem">
@@ -184,9 +193,8 @@
               <span class="timeline-date">2022 – Present</span>
               <h3>Google</h3>
               <h4>Software Engineer</h4>
-              <p>Software Engineer working on building Google Analytics. Working on high-throughput data processing,
-                backend infrastructure, and large-scale web systems that power analytics for millions of apps and
-                websites globally.</p>
+              <p>Building Google Analytics — working on high-throughput data processing, backend infrastructure, and
+                large-scale web systems powering analytics for millions of apps and websites globally.</p>
             </div>
           </div>
 
@@ -194,7 +202,7 @@
           <div class="timeline-item">
             <div class="timeline-marker" aria-hidden="true"></div>
             <div class="timeline-logo">
-              <img src="img/vmwarelogo.svg" alt="VMware Logo"
+              <img src="img/vmwarelogo.svg" alt="VMware Logo" width="52" height="52" loading="lazy" decoding="async"
                 onerror="this.style.display='none';this.parentElement.querySelector('.timeline-logo-fallback').style.display='flex'">
               <div class="timeline-logo-fallback"
                 style="display:none;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#607078,#3f4d57);color:#fff;font-weight:700;font-size:0.7rem">
@@ -214,7 +222,8 @@
           <div class="timeline-item">
             <div class="timeline-marker" aria-hidden="true"></div>
             <div class="timeline-logo">
-              <img src="img/castlightlogo.jpeg" alt="Castlight Health Logo">
+              <img src="img/castlightlogo.jpeg" alt="Castlight Health Logo" width="52" height="52" loading="lazy"
+                decoding="async">
             </div>
             <div class="timeline-content">
               <span class="timeline-date">Summer 2019</span>
@@ -229,10 +238,10 @@
           <div class="timeline-item">
             <div class="timeline-marker" aria-hidden="true"></div>
             <div class="timeline-logo">
-              <img src="img/ualogo.png" alt="Under Armour Logo">
+              <img src="img/ualogo.png" alt="Under Armour Logo" width="52" height="52" loading="lazy" decoding="async">
             </div>
             <div class="timeline-content">
-              <span class="timeline-date">Summer 2018</span>
+              <span class="timeline-date">May – Dec 2018</span>
               <h3>Under Armour</h3>
               <h4>Data Science & Analytics Intern</h4>
               <p>Interned at Under Armour MyFitnessPal, leading a comprehensive data analysis of Premium user behaviors,
@@ -244,14 +253,15 @@
           <div class="timeline-item">
             <div class="timeline-marker" aria-hidden="true"></div>
             <div class="timeline-logo">
-              <img src="img/ucberkeleyseal.jpg" alt="UC Berkeley Seal">
+              <img src="img/ucberkeleyseal.jpg" alt="UC Berkeley Seal" width="52" height="52" loading="lazy"
+                decoding="async">
             </div>
             <div class="timeline-content">
-              <span class="timeline-date">Spring 2018</span>
+              <span class="timeline-date">2018 – 2019</span>
               <h3>UC Berkeley Office of the Registrar</h3>
               <h4>Classroom Systems Analyst</h4>
-              <p>Student assistant creating Python automation scripts and database pipelines to optimize schedule
-                formatting and data processing workflows.</p>
+              <p>Student assistant creating Google Apps Script (JavaScript) automation scripts and database workflows to
+                optimize schedule formatting for 40,000+ students and faculty.</p>
             </div>
           </div>
 
@@ -259,10 +269,11 @@
           <div class="timeline-item">
             <div class="timeline-marker" aria-hidden="true"></div>
             <div class="timeline-logo">
-              <img src="img/pielogo.png" alt="Pioneers in Engineering Logo">
+              <img src="img/pielogo.png" alt="Pioneers in Engineering Logo" width="52" height="52" loading="lazy"
+                decoding="async">
             </div>
             <div class="timeline-content">
-              <span class="timeline-date">Spring 2017</span>
+              <span class="timeline-date">2017 – 2019</span>
               <h3>Pioneers in Engineering</h3>
               <h4>Project Manager & Software Developer</h4>
               <p>Software developer turned project manager for the Dawn robotics configuration dashboard, coordinating
@@ -274,10 +285,11 @@
           <div class="timeline-item">
             <div class="timeline-marker" aria-hidden="true"></div>
             <div class="timeline-logo">
-              <img src="img/ucberkeleyseal.jpg" alt="UC Berkeley Seal">
+              <img src="img/ucberkeleyseal.jpg" alt="UC Berkeley Seal" width="52" height="52" loading="lazy"
+                decoding="async">
             </div>
             <div class="timeline-content">
-              <span class="timeline-date">Fall 2016 - Spring 2020</span>
+              <span class="timeline-date">Fall 2016 – Spring 2020</span>
               <h3>UC Berkeley</h3>
               <h4>B.S. EECS & B.A. Data Science</h4>
               <p>Double major in Electrical Engineering and Computer Sciences (EECS) and Data Science. Rigorous
@@ -300,59 +312,54 @@
 
         <div class="projects-grid">
           <!-- Project 1: Multimeet -->
-          <div class="project-card-wrapper">
-            <button class="project-card-btn" commandfor="modal-multimeet" command="show-modal">
-              <div class="project-card-header">
-                <span class="project-category">Software / Web</span>
-                <h3>Multimeet</h3>
-              </div>
-              <p class="project-card-desc">Ruby on Rails application incorporating a PhD research algorithm to calculate
-                optimal matching times and group meetings.</p>
-              <span class="project-learn-more">Learn details &rarr;</span>
-            </button>
-          </div>
+          <article class="project-card">
+            <div class="project-card-header">
+              <span class="project-category">Software / Web</span>
+              <h3>Multimeet</h3>
+            </div>
+            <p class="project-card-desc">Ruby on Rails application incorporating a PhD research algorithm to calculate
+              optimal matching times and group meetings.</p>
+            <button type="button" class="project-card-trigger" commandfor="modal-multimeet" command="show-modal">Learn
+              details &rarr;</button>
+          </article>
 
           <!-- Project 2: Food Classifier -->
-          <div class="project-card-wrapper">
-            <button class="project-card-btn" commandfor="modal-food-classifier" command="show-modal">
-              <div class="project-card-header">
-                <span class="project-category">Data Science / ML</span>
-                <h3>MyFitnessPal Food Classifier</h3>
-              </div>
-              <p class="project-card-desc">Convolutional Neural Network built on Keras with TensorFlow backend to
-                identify food items from pictures for instant logging.</p>
-              <span class="project-learn-more">Learn details &rarr;</span>
-            </button>
-          </div>
+          <article class="project-card">
+            <div class="project-card-header">
+              <span class="project-category">Data Science / ML</span>
+              <h3>MyFitnessPal Food Classifier</h3>
+            </div>
+            <p class="project-card-desc">Convolutional Neural Network built on Keras with TensorFlow backend to
+              identify food items from pictures for instant logging.</p>
+            <button type="button" class="project-card-trigger" commandfor="modal-food-classifier"
+              command="show-modal">Learn details &rarr;</button>
+          </article>
 
           <!-- Project 3: Dawn -->
-          <div class="project-card-wrapper">
-            <button class="project-card-btn" commandfor="modal-dawn" command="show-modal">
-              <div class="project-card-header">
-                <span class="project-category">Software / UI</span>
-                <h3>Dawn</h3>
-              </div>
-              <p class="project-card-desc">Cross-platform desktop dashboard for the PiE robotics control system, built
-                with Electron, React, Redux, and ES6.</p>
-              <span class="project-learn-more">Learn details &rarr;</span>
-            </button>
-          </div>
-
-
+          <article class="project-card">
+            <div class="project-card-header">
+              <span class="project-category">Software / UI</span>
+              <h3>Dawn</h3>
+            </div>
+            <p class="project-card-desc">Cross-platform desktop dashboard for the PiE robotics control system, built
+              with Electron, React, Redux, and ES6.</p>
+            <button type="button" class="project-card-trigger" commandfor="modal-dawn" command="show-modal">Learn
+              details &rarr;</button>
+          </article>
         </div>
       </div>
     </section>
-
-
 
     <!-- Resume CTA Section -->
     <section id="resume-cta" class="resume-cta-section">
       <div class="container text-center">
         <h2>Looking for the full story?</h2>
         <p>View my comprehensive resume for a detailed look at my qualifications and achievements.</p>
-        <button class="btn btn-primary btn-large" commandfor="modal-resume" command="show-modal" id="open-resume-btn">
+        <button type="button" class="btn btn-primary btn-large" commandfor="modal-resume" command="show-modal"
+          id="open-resume-btn">
           <svg class="download-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+            focusable="false">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
             <polyline points="14 2 14 8 20 8"></polyline>
             <line x1="16" y1="13" x2="8" y2="13"></line>
@@ -382,13 +389,6 @@
                 </div>
               </div>
               <div class="contact-detail-item">
-                <span class="detail-icon" aria-hidden="true">📞</span>
-                <div>
-                  <h4>Phone</h4>
-                  <p><a href="tel:12092987594">1-209-298-7594</a></p>
-                </div>
-              </div>
-              <div class="contact-detail-item">
                 <span class="detail-icon" aria-hidden="true">✉️</span>
                 <div>
                   <h4>E-mail</h4>
@@ -400,29 +400,22 @@
             <div class="social-wrapper">
               <h4>Connect With Me</h4>
               <div class="social-links">
-                <a href="https://github.com/lawrencechen14" target="_blank" rel="noopener"
+                <a href="https://github.com/lawrencechen14" target="_blank" rel="noopener noreferrer"
                   aria-label="Lawrence's GitHub Profile">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
+                    stroke-linejoin="round" aria-hidden="true" focusable="false">
                     <path
                       d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
                     </path>
                   </svg>
                 </a>
-                <a href="https://www.linkedin.com/in/lawrencechen14/" target="_blank" rel="noopener"
+                <a href="https://www.linkedin.com/in/lawrencechen14/" target="_blank" rel="noopener noreferrer"
                   aria-label="Lawrence's LinkedIn Profile">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
+                    stroke-linejoin="round" aria-hidden="true" focusable="false">
                     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                     <rect x="2" y="9" width="4" height="12"></rect>
                     <circle cx="4" cy="4" r="2"></circle>
-                  </svg>
-                </a>
-                <a href="https://www.facebook.com/lawrence.chen.547727" target="_blank" rel="noopener"
-                  aria-label="Lawrence's Facebook Profile">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
                   </svg>
                 </a>
               </div>
@@ -433,24 +426,27 @@
             <h3>Send a Message</h3>
             <form id="contactForm" novalidate>
               <input type="hidden" name="access_key" value="b3b148b5-846f-4821-8603-7c9e89de5a4b">
+              <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off"
+                aria-hidden="true">
               <div class="form-field">
                 <label for="name">Your Name</label>
-                <input type="text" id="name" name="name" required placeholder="John Doe">
+                <input type="text" id="name" name="name" required autocomplete="name" placeholder="John Doe"
+                  aria-describedby="name-error">
                 <div class="error-msg" id="name-error">❌ Name is required.</div>
               </div>
 
               <div class="form-field">
                 <label for="email">Your Email</label>
                 <span id="email-hint" class="hint">Format: name@example.com</span>
-                <input type="email" id="email" name="email" required placeholder="you@example.com"
+                <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com"
                   aria-describedby="email-hint" aria-errormessage="email-error">
                 <div class="error-msg" id="email-error">❌ Please enter a valid email address.</div>
               </div>
 
               <div class="form-field">
                 <label for="message">Your Message</label>
-                <textarea id="message" name="message" required rows="5"
-                  placeholder="Let's build something..."></textarea>
+                <textarea id="message" name="message" required rows="5" placeholder="Let's build something..."
+                  aria-describedby="message-error"></textarea>
                 <div class="error-msg" id="message-error">❌ Message cannot be empty.</div>
               </div>
 
@@ -475,10 +471,11 @@
   <!-- PROJECT MODALS (DECLARATIVE DIALOGS) -->
 
   <!-- Modal 1: Multimeet -->
-  <dialog id="modal-multimeet" class="project-dialog">
+  <dialog id="modal-multimeet" class="project-dialog" closedby="any" aria-labelledby="modal-multimeet-title">
     <div class="dialog-header">
-      <h2>Multimeet</h2>
-      <button class="close-btn" commandfor="modal-multimeet" command="close" aria-label="Close dialog">&times;</button>
+      <h2 id="modal-multimeet-title">Multimeet</h2>
+      <button type="button" class="close-btn" commandfor="modal-multimeet" command="close"
+        aria-label="Close dialog">&times;</button>
     </div>
     <div class="dialog-content">
       <p class="dialog-desc">A web application that streamlines scheduling meetings across varying schedules by
@@ -499,17 +496,18 @@
         <span>Web Scheduling</span>
       </div>
       <div class="dialog-footer">
-        <a href="https://github.com/Aakup/MultiMeet" target="_blank" rel="noopener" class="btn btn-primary">View on
-          GitHub</a>
+        <a href="https://github.com/Aakup/MultiMeet" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary">View on GitHub</a>
       </div>
     </div>
   </dialog>
 
   <!-- Modal 2: Food Classifier -->
-  <dialog id="modal-food-classifier" class="project-dialog">
+  <dialog id="modal-food-classifier" class="project-dialog" closedby="any"
+    aria-labelledby="modal-food-classifier-title">
     <div class="dialog-header">
-      <h2>MyFitnessPal Food Classifier</h2>
-      <button class="close-btn" commandfor="modal-food-classifier" command="close"
+      <h2 id="modal-food-classifier-title">MyFitnessPal Food Classifier</h2>
+      <button type="button" class="close-btn" commandfor="modal-food-classifier" command="close"
         aria-label="Close dialog">&times;</button>
     </div>
     <div class="dialog-content">
@@ -518,8 +516,8 @@
       <div class="dialog-section">
         <h3>Highlights</h3>
         <ul>
-          <li>Deep learning classifier leveraging **Convolutional Neural Networks (CNNs)**.</li>
-          <li>Developed using **Keras** with a **TensorFlow** backend.</li>
+          <li>Deep learning classifier leveraging <strong>Convolutional Neural Networks (CNNs)</strong>.</li>
+          <li>Developed using <strong>Keras</strong> with a <strong>TensorFlow</strong> backend.</li>
           <li>Designed to instantly classify food image uploads for direct population of nutrition tracking profiles.
           </li>
         </ul>
@@ -532,16 +530,17 @@
         <span>Computer Vision</span>
       </div>
       <div class="dialog-footer">
-        <button class="btn btn-outline" disabled>Not Publicly Available</button>
+        <button type="button" class="btn btn-outline" disabled>Not Publicly Available</button>
       </div>
     </div>
   </dialog>
 
   <!-- Modal 3: Dawn -->
-  <dialog id="modal-dawn" class="project-dialog">
+  <dialog id="modal-dawn" class="project-dialog" closedby="any" aria-labelledby="modal-dawn-title">
     <div class="dialog-header">
-      <h2>Dawn</h2>
-      <button class="close-btn" commandfor="modal-dawn" command="close" aria-label="Close dialog">&times;</button>
+      <h2 id="modal-dawn-title">Dawn</h2>
+      <button type="button" class="close-btn" commandfor="modal-dawn" command="close"
+        aria-label="Close dialog">&times;</button>
     </div>
     <div class="dialog-content">
       <p class="dialog-desc">The cross-platform frontend control dashboard used in Pioneers in Engineering high school
@@ -550,8 +549,8 @@
         <h3>Highlights</h3>
         <ul>
           <li>Serves as the main operator interface for controlling PiE robots.</li>
-          <li>Built on the **Electron** framework for a uniform cross-platform desktop application.</li>
-          <li>Engineered using modern web technologies: **React**, **Redux**, and **ES6**.</li>
+          <li>Built on the <strong>Electron</strong> framework for a uniform cross-platform desktop application.</li>
+          <li>Engineered with <strong>React</strong>, <strong>Redux</strong>, and modern JavaScript.</li>
         </ul>
       </div>
       <div class="dialog-tech-tags">
@@ -562,33 +561,35 @@
         <span>Robotics Controls</span>
       </div>
       <div class="dialog-footer">
-        <a href="https://github.com/pioneers/PieCentral/tree/master/dawn" target="_blank" rel="noopener"
+        <a href="https://github.com/pioneers/PieCentral/tree/master/dawn" target="_blank" rel="noopener noreferrer"
           class="btn btn-primary">View Codebase</a>
       </div>
     </div>
   </dialog>
 
-
-
   <!-- Resume Viewer Modal -->
-  <dialog id="modal-resume" class="project-dialog resume-dialog">
+  <dialog id="modal-resume" class="project-dialog resume-dialog" closedby="any" aria-labelledby="modal-resume-title">
     <div class="dialog-header">
-      <h2>Resume</h2>
+      <h2 id="modal-resume-title">Resume</h2>
       <div class="resume-dialog-actions">
+        <a href="files/Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open in New
+          Tab</a>
         <a href="files/Resume.pdf" download="Lawrence_Chen_Resume.pdf" class="btn btn-primary btn-sm">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14">
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"
+            width="14" height="14">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
           Download
         </a>
-        <button class="close-btn" commandfor="modal-resume" command="close" aria-label="Close resume">&times;</button>
+        <button type="button" class="close-btn" commandfor="modal-resume" command="close"
+          aria-label="Close resume">&times;</button>
       </div>
     </div>
     <div class="resume-iframe-wrapper">
-      <iframe src="files/Resume.pdf" title="Lawrence Chen Resume" aria-label="Resume PDF viewer"></iframe>
+      <iframe data-src="files/Resume.pdf" title="Lawrence Chen Resume" aria-label="Resume PDF viewer"></iframe>
     </div>
   </dialog>
 
